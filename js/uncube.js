@@ -149,7 +149,11 @@ class model {
             centerZ += this_point.z
         })
 
-        return new vector(centerX / this.points.length, centerY / this.points.length, centerZ / this.points.length)
+        return new vector(
+            centerX / this.points.length,
+            centerY / this.points.length,
+            centerZ / this.points.length
+        )
     }
 }
 
@@ -162,16 +166,16 @@ const points = [
     new vector(-100, 100, 0), // Top-left
 
     // square dissecting me
-    new vector(0, -105, -100), // Bottom-front
-    new vector(0, -95, 100), // Bottom-back
-    new vector(0, 95, 100), // Top-front
-    new vector(0, 105, -100), // Top-back
+    new vector(0, -100, -100), // Bottom-front
+    new vector(0, -100, 100), // Bottom-back
+    new vector(0, 100, 100), // Top-front
+    new vector(0, 100, -100), // Top-back
 
     // horizontal square
-    new vector(-100, -5, -100), // Left-front 8
-    new vector(100, -5, -100), // Right-front 9
-    new vector(-100, 5, 100), // Left-back 10
-    new vector(100, 5, 100), // Right-back 11
+    new vector(-100, 0, -100), // Left-front 8
+    new vector(100, 0, -100), // Right-front 9
+    new vector(-100, 0, 100), // Left-back 10
+    new vector(100, 0, 100), // Right-back 11
 
     // single vertical line
     new vector(0, -100, -0), // Bottom 12
