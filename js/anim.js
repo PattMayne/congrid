@@ -2,6 +2,8 @@ window.onload = startAnim;
 
 
 /*
+        OLD ANIMATION SCRIPT (obsolete)
+        
         METHOD:
 
         1) Make each one WORK (by copying the code from the old js)
