@@ -3,10 +3,12 @@
 
 
 // Access the canvas element and its 2D rendering context
-var canvas = document.getElementById("canvas")
+const canvas = document.getElementById("canvas")
 const width = canvas.width // Canvas width
 const height = canvas.height // Canvas height
-var gl = canvas.getContext("2d") // 2D drawing context
+const gl = canvas.getContext("2d") // 2D drawing context
+gl.strokeStyle = "#00ff10"  // Set the color for the line
+gl.lineWidth = 2  // Set the width of the line
 
 const timeout = 50 // Timeout for animation update
 const f = 500  // Focal length for 3D projection (larger values make objects smaller)
@@ -23,9 +25,7 @@ function point(x, y, radius = 5, color = "white") {
 }
 
 
-function line(x1, y1, x2, y2, width = 2, color = "#00ff10") {
-    gl.strokeStyle = color  // Set the color for the line
-    gl.lineWidth = width  // Set the width of the line
+function line(x1, y1, x2, y2) {
     gl.beginPath()  // Start a new drawing path
     gl.moveTo(x1, y1)  // Move to the start point
     gl.lineTo(x2, y2)  // Draw a line to the end point
@@ -49,7 +49,7 @@ class vector {
 
     // Draw the point on the canvas
     draw() {
-        var pt2d = this.get_point2d() // Get the 2D coordinates
+        const pt2d = this.get_point2d() // Get the 2D coordinates
         point(pt2d.x, pt2d.y) // Draw the point on the canvas
     }
 
@@ -122,8 +122,8 @@ class model {
 
         // Then, draw the edges connecting the points
         this.edges.forEach(this_edge => {
-            var start = this_edge[0].get_point2d() // Start point of the edge
-            var end = this_edge[1].get_point2d() // End point of the edge
+            let start = this_edge[0].get_point2d() // Start point of the edge
+            let end = this_edge[1].get_point2d() // End point of the edge
             line(start.x, start.y, end.x, end.y) // Draw the line between the two points
         })
     }
@@ -164,12 +164,33 @@ class model {
     }
 }
 
-// Define the points for the cube model (8 vertices of a cube in 3D space)
+// THIS is where I cam make different points and edges.
 const points = [
+    // square facing me
+    new vector(-100, -100, 0), // Bottom-left
+    new vector(100, -100, 0), // Bottom-right
+    new vector(100, 100, 0), // Top-right
+    new vector(-100, 100, 0), // Top-left
+    // square dissecting me
+
+    new vector(0, -100, -100), // Bottom-left-back
+    new vector(0, -100, 100), // Bottom-right-back
+    new vector(0, 100, 100), // Top-right-back
+    new vector(0, 100, -100) // Top-left-back
+]
+
+const edges = [
+    [points[0], points[1]], [points[1], points[2]], [points[2], points[3]], [points[3], points[0]],  // Square facing me,
+    [points[4], points[5]], [points[5], points[6]], [points[6], points[7]], [points[7], points[4]]  // Square dissecting me
+]
+
+// Define the points for the cube model (8 vertices of a cube in 3D space)
+const points_old = [
     new vector(-100, -100, -100), // Bottom-left-front
     new vector(100, -100, -100), // Bottom-right-front
     new vector(100, 100, -100), // Top-right-front
     new vector(-100, 100, -100), // Top-left-front
+
     new vector(-100, -100, 100), // Bottom-left-back
     new vector(100, -100, 100), // Bottom-right-back
     new vector(100, 100, 100), // Top-right-back
@@ -177,7 +198,7 @@ const points = [
 ]
 
 // Define the edges connecting the points to form a cube (12 edges)
-const edges = [
+const edges_old = [
     [points[0], points[1]], [points[1], points[2]], [points[2], points[3]], [points[3], points[0]],  // Bottom face
     [points[4], points[5]], [points[5], points[6]], [points[6], points[7]], [points[7], points[4]],  // Top face
     [points[0], points[4]], [points[1], points[5]], [points[2], points[6]], [points[3], points[7]]   // Sides
