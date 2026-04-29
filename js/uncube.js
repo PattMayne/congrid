@@ -10,7 +10,7 @@ const gl = canvas.getContext("2d") // 2D drawing context
 gl.strokeStyle = "#00ff10"  // Set the color for the line
 gl.lineWidth = 2  // Set the width of the line
 
-const timeout = 50 // Timeout for animation update
+const timeout = 100 // Timeout for animation update
 const f = 500  // Focal length for 3D projection (larger values make objects smaller)
 const D = 500  // Distance from the viewer (larger values make objects appear smaller)
 
@@ -111,7 +111,7 @@ class model {
     draw() {
 
         // First, draw the points (actually skip this)
-        if (false) {
+        if (true) {
             for (let i = 0; i < this.points.length; i++) {
             this.points[i].draw() // Draw each point using the draw method from the vector class
             }
@@ -171,17 +171,24 @@ const points = [
     new vector(100, -100, 0), // Bottom-right
     new vector(100, 100, 0), // Top-right
     new vector(-100, 100, 0), // Top-left
-    // square dissecting me
 
-    new vector(0, -100, -100), // Bottom-left-back
-    new vector(0, -100, 100), // Bottom-right-back
-    new vector(0, 100, 100), // Top-right-back
-    new vector(0, 100, -100) // Top-left-back
+    // square dissecting me
+    new vector(0, -100, -100), // Bottom-front
+    new vector(0, -100, 100), // Bottom-back
+    new vector(0, 100, 100), // Top-front
+    new vector(0, 100, -100), // Top-back
+
+    // horizontal square
+    new vector(-100, 0, -100), // Left-front 8
+    new vector(100, 0, -100), // Right-front 9
+    new vector(-100, 0, 100), // Left-back 10
+    new vector(100, 0, 100) // Right-back 11
 ]
 
 const edges = [
     [points[0], points[1]], [points[1], points[2]], [points[2], points[3]], [points[3], points[0]],  // Square facing me,
-    [points[4], points[5]], [points[5], points[6]], [points[6], points[7]], [points[7], points[4]]  // Square dissecting me
+    [points[4], points[5]], [points[5], points[6]], [points[6], points[7]], [points[7], points[4]],  // Square dissecting me
+    [points[8], points[9]], [points[9], points[11]], [points[11], points[10]], [points[10], points[8]]  // Horizontal square
 ]
 
 // Define the points for the cube model (8 vertices of a cube in 3D space)
