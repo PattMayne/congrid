@@ -4,11 +4,25 @@ const width = canvas.width // Canvas width
 const height = canvas.height // Canvas height
 const gl = canvas.getContext("2d") // 2D drawing context
 gl.strokeStyle = "#00ff10"  // Set the color for the line
-gl.lineWidth = 2  // Set the width of the line
+gl.lineWidth = 3  // Set the width of the line
+
+const img_draw_data = {
+    x: canvas.width / 4,
+    y: canvas.height / 4,
+    width: canvas.width / 2,
+    height: canvas.height / 2
+}
+
+const fake_title = false
+const tilt = 0.5
+
+//const conguy = document.getElementById("./img/conguy.png")
+let conguy = new Image();
+conguy.src = "./img/coolconguy.png"; // You can use any path/URL
 
 const timeout = 60 // Timeout for animation update
 const f = 500  // Focal length for 3D projection (larger values make objects smaller)
-const D = 500  // Distance from the viewer (larger values make objects appear smaller)
+const D = 450  // Distance from the viewer (larger values make objects appear smaller)
 
 const clearScreen = () => gl.clearRect(0, 0, width, height) // Clear the canvas to prepare for the next frame
 
@@ -90,7 +104,7 @@ class vector {
 
 function project3Dto2D(x, y, z) {
     const x2D = (x / (z + D)) * f + width / 2
-    const y2D = -(y / (z + D)) * f + height / 2
+    const y2D = fake_title ? -((y + tilt * z) / (z + D)) * f + height / 2 : (-(y / (z + D)) * f + height / 2)
     return { x: x2D, y: y2D }  // Return the 2D coordinates
 }
 
@@ -107,14 +121,29 @@ class model {
     draw() {
 
         // First, draw the points (actually skip this)
-        true && this.points.forEach(this_point => this_point.draw()) // Draw each point using the draw method from the vector class
+        false && this.points.forEach(this_point => this_point.draw()) // Draw each point using the draw method from the vector class
 
-        // Then, draw the edges connecting the points
+
+        // Draw the edges BEHIND the guy
         this.edges.forEach(this_edge => {
+            if (this_edge[0].z < 0 && this_edge[1].z < 0) return
             const start = this_edge[0].get_point2d() // Start point of the edge
             const end = this_edge[1].get_point2d() // End point of the edge
             line(start.x, start.y, end.x, end.y) // Draw the line between the two points
         })
+
+        // draw face
+        gl.drawImage(conguy, img_draw_data.x, img_draw_data.y, img_draw_data.width, img_draw_data.height)
+
+        // Draw the edges in FRONT of the guy
+        this.edges.forEach(this_edge => {
+            if (this_edge[0].z < 0 && this_edge[1].z < 0) {                
+                const start = this_edge[0].get_point2d() // Start point of the edge
+                const end = this_edge[1].get_point2d() // End point of the edge
+                line(start.x, start.y, end.x, end.y) // Draw the line between the two points
+            }
+        })
+
     }
 
     // Rotate the model around the X-axis
@@ -186,7 +215,7 @@ const edges = [
     [points[0], points[1]], [points[1], points[2]], [points[2], points[3]], [points[3], points[0]],  // Square facing me,
     [points[4], points[5]], [points[5], points[6]], [points[6], points[7]], [points[7], points[4]],  // Square dissecting me
     [points[8], points[9]], [points[9], points[11]], [points[11], points[10]], [points[10], points[8]],  // Horizontal square
-    [points[12], points[13]]   // Vertical line
+    //[points[12], points[13]]   // Vertical line
 ]
 
 // ORIGINAL CUBE STUFF IS OBSOLETE
@@ -219,7 +248,9 @@ function update() {
     clearScreen() // Clear the screen before drawing
 
     // rotate and draw the model
-    mdl.rotateY(10)
+    mdl.rotateY(5)
+    //mdl.rotateZ(-0.5)
+    mdl.rotateX(0.25)
     mdl.draw()
 
     // Continuously update the canvas at the specified timeout interval
