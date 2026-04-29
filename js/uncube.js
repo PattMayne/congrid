@@ -188,12 +188,12 @@ class model {
 
 const points = [
     // square facing me
-    new vector(-100, -100, 0), // Bottom-left
+    new vector(-100, -100, 0), // Bottom-left 0
     new vector(0, -100, 0), // Bottom-middle
     new vector(100, -100, 0), // Bottom-right
     new vector(100, 0, 0), // Middle-right
 
-    new vector(100, 100, 0), // Top-right
+    new vector(100, 100, 0), // Top-right 4
     new vector(0, 100, 0), // Top-Middle
     new vector(-100, 100, 0), // Top-left
     new vector(-100, 0, 0), // Middle-left
@@ -201,21 +201,26 @@ const points = [
     new vector(0, 0, 0), // Center 8 // CHANGE "CENTER" TO FAKE CENTER, shorter (each segment needs its OWN)
 
     // square dissecting me vertically
-    new vector(0, -100, -100), // Bottom-front
+    new vector(0, -100, -100), // Bottom-front 9
     new vector(0, -100, 0), // Bottom-middle
     new vector(0, -100, 100), // Bottom-back
     new vector(0, 0, 100), // Middle-back
 
-    new vector(0, 100, 100), // Top-back
+    new vector(0, 100, 100), // Top-back 13
     new vector(0, 100, 0), // Top-middle
     new vector(0, 100, -100), // Top-front
     new vector(0, 0, -100), // Middle-front
 
     // horizontal square
-    new vector(-100, 0, -100), // Left-front 8
-    new vector(100, 0, -100), // Right-front 9
-    new vector(-100, 0, 100), // Left-back 10
-    new vector(100, 0, 100), // Right-back 11
+    new vector(-100, 0, -100), // Left-front 17
+    new vector(0, 0, -100), // Middle-front 
+    new vector(100, 0, -100), // Right-front 
+    new vector(100, 0, 0), // Right-middle
+
+    new vector(100, 0, 100), // Right-back 21
+    new vector(0, 0, 100), // Middle-back 
+    new vector(-100, 0, 100), // Left-back 
+    new vector(-100, 0, 0), // Left-middle 
 
     // single vertical line
     new vector(0, -100, -0), // Bottom 12
@@ -242,6 +247,15 @@ const edges = [
     [points[14], points[15]],
     [points[15], points[16]],
     [points[16], points[9]],
+    // Horizontal square (outside)
+    [points[17], points[18]],
+    [points[18], points[19]],
+    [points[19], points[20]],
+    [points[20], points[21]],
+    [points[21], points[22]],
+    [points[22], points[23]],
+    [points[23], points[24]],
+    [points[24], points[17]],
 
 
     // inside lines (do later... must not quite reach the center)
