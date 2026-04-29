@@ -14,7 +14,7 @@ const img_draw_data = {
 }
 
 const fake_title = true
-const tilt = 0.3
+const tilt = 0.2
 
 const guy_is_cool = true
 const dotted_lines = false
@@ -26,7 +26,7 @@ conguy.src = guy_is_cool ? "./img/coolconguy.png" : "./img/conguy.png"
 
 const timeout = 60 // Timeout for animation update
 const f = 500  // Focal length for 3D projection (larger values make objects smaller)
-const D = 420  // Distance from the viewer (larger values make objects appear smaller)
+const D = 410  // Distance from the viewer (larger values make objects appear smaller)
 
 const clearScreen = () => gl.clearRect(0, 0, width, height) // Clear the canvas to prepare for the next frame
 
@@ -137,7 +137,13 @@ class model {
         })
 
         // draw face
-        gl.drawImage(conguy, img_draw_data.x, img_draw_data.y, img_draw_data.width, img_draw_data.height)
+        gl.drawImage(
+            conguy,
+            img_draw_data.x,
+            img_draw_data.y,
+            img_draw_data.width,
+            img_draw_data.height
+        )
 
         // Draw the edges in FRONT of the guy
         this.edges.forEach(this_edge => {
@@ -308,7 +314,7 @@ function update() {
     // rotate and draw the model
     mdl.rotateY(5)
     //mdl.rotateZ(-0.5)
-    mdl.rotateX(0.5)
+    mdl.rotateX(0.4)
     mdl.draw()
 
     // Continuously update the canvas at the specified timeout interval
