@@ -121,19 +121,17 @@ class model {
         // then draw the FACE, then draw the lines in BACK of the face.
 
         // Then, draw the edges connecting the points
-        for (let i = 0; i < this.edges.length; i++) {
-            var start = this.edges[i][0].get_point2d() // Start point of the edge
-            var end = this.edges[i][1].get_point2d() // End point of the edge
+        this.edges.forEach(this_edge => {
+            var start = this_edge[0].get_point2d() // Start point of the edge
+            var end = this_edge[1].get_point2d() // End point of the edge
             line(start.x, start.y, end.x, end.y) // Draw the line between the two points
-        }
+        })
     }
 
     // Rotate the model around the X-axis
     rotateX(theta) {
         theta = theta * Math.PI / 180
-        for (let i = 0; i < this.points.length; i++) {
-            this.points[i].rotateX(theta)
-        }
+        this.points.forEach(this_point => this_point.rotateX(theta))
     }
 
     // Rotate the model around the Y-axis
@@ -145,9 +143,7 @@ class model {
     // Rotate the model around the Z-axis
     rotateZ(theta) {
         theta = theta * Math.PI / 180
-        for (let i = 0; i < this.points.length; i++) {
-            this.points[i].rotateZ(theta)
-        }
+        this.points.forEach(this_point => this_point.rotateZ(theta))
     }
 
     // Scale the model by a factor relative to the center of the model
