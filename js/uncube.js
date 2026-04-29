@@ -123,7 +123,6 @@ class model {
         // First, draw the points (actually skip this)
         false && this.points.forEach(this_point => this_point.draw()) // Draw each point using the draw method from the vector class
 
-
         // Draw the edges BEHIND the guy
         this.edges.forEach(this_edge => {
             if (this_edge[0].z < 0 && this_edge[1].z < 0) return
@@ -137,7 +136,7 @@ class model {
 
         // Draw the edges in FRONT of the guy
         this.edges.forEach(this_edge => {
-            if (this_edge[0].z < 0 && this_edge[1].z < 0) {                
+            if (this_edge[0].z <= 0 || this_edge[1].z <= 0) {                
                 const start = this_edge[0].get_point2d() // Start point of the edge
                 const end = this_edge[1].get_point2d() // End point of the edge
                 line(start.x, start.y, end.x, end.y) // Draw the line between the two points
@@ -186,8 +185,71 @@ class model {
     }
 }
 
-// THIS is where I cam make different points and edges.
+
 const points = [
+    // square facing me
+    new vector(-100, -100, 0), // Bottom-left
+    new vector(0, -100, 0), // Bottom-middle
+    new vector(100, -100, 0), // Bottom-right
+    new vector(100, 0, 0), // Middle-right
+
+    new vector(100, 100, 0), // Top-right
+    new vector(0, 100, 0), // Top-Middle
+    new vector(-100, 100, 0), // Top-left
+    new vector(-100, 0, 0), // Middle-left
+
+    new vector(0, 0, 0), // Center 8 // CHANGE "CENTER" TO FAKE CENTER, shorter (each segment needs its OWN)
+
+    // square dissecting me vertically
+    new vector(0, -100, -100), // Bottom-front
+    new vector(0, -100, 0), // Bottom-middle
+    new vector(0, -100, 100), // Bottom-back
+    new vector(0, 0, 100), // Middle-back
+
+    new vector(0, 100, 100), // Top-back
+    new vector(0, 100, 0), // Top-middle
+    new vector(0, 100, -100), // Top-front
+    new vector(0, 0, -100), // Middle-front
+
+    // horizontal square
+    new vector(-100, 0, -100), // Left-front 8
+    new vector(100, 0, -100), // Right-front 9
+    new vector(-100, 0, 100), // Left-back 10
+    new vector(100, 0, 100), // Right-back 11
+
+    // single vertical line
+    new vector(0, -100, -0), // Bottom 12
+    new vector(0, 100, 0) // Top 13
+]
+
+
+const edges = [
+    // Square facing me (outside)
+    [points[0], points[1]],
+    [points[1], points[2]],
+    [points[2], points[3]],
+    [points[3], points[4]],
+    [points[4], points[5]],
+    [points[5], points[6]],
+    [points[6], points[7]],
+    [points[7], points[0]],
+    // Square dissecting me vertically (outside)
+    [points[9], points[10]],
+    [points[10], points[11]],
+    [points[11], points[12]],
+    [points[12], points[13]],
+    [points[13], points[14]],
+    [points[14], points[15]],
+    [points[15], points[16]],
+    [points[16], points[9]],
+
+
+    // inside lines (do later... must not quite reach the center)
+]
+
+
+// THIS is where I cam make different points and edges.
+const points_bigsquares = [
     // square facing me
     new vector(-100, -100, 0), // Bottom-left
     new vector(100, -100, 0), // Bottom-right
@@ -211,7 +273,8 @@ const points = [
     new vector(0, 100, 0) // Top 13
 ]
 
-const edges = [
+
+const edges_bigsquares = [
     [points[0], points[1]], [points[1], points[2]], [points[2], points[3]], [points[3], points[0]],  // Square facing me,
     [points[4], points[5]], [points[5], points[6]], [points[6], points[7]], [points[7], points[4]],  // Square dissecting me
     [points[8], points[9]], [points[9], points[11]], [points[11], points[10]], [points[10], points[8]],  // Horizontal square
