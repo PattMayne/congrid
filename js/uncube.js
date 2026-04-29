@@ -16,7 +16,8 @@ const img_draw_data = {
 const fake_title = true
 const tilt = 0.3
 
-const guy_is_cool = false
+const guy_is_cool = true
+const dotted_lines = false
 
 //const conguy = document.getElementById("./img/conguy.png")
 let conguy = new Image();
@@ -114,10 +115,11 @@ function project3Dto2D(x, y, z) {
 
 // Class to represent a 3D model (collection of points and edges)
 class model {
-    constructor(name, points, edges = []) {
+    constructor(name, points, edges = [], dotted_edges = []) {
         this.name = name // Name of the model
         this.points = points // Array of 3D points
         this.edges = edges // Array of edges connecting the points
+        this.dotted_edges = dotted_edges // Array of dotted edges
     }
 
     // Draw the model on the canvas
@@ -146,6 +148,15 @@ class model {
             }
         })
 
+        if (dotted_lines) {
+            gl.setLineDash([5, 15]); // 5px dash, 15px gap
+            this.dotted_edges.forEach(this_edge => {
+                const start = this_edge[0].get_point2d() // Start point of the edge
+                const end = this_edge[1].get_point2d() // End point of the edge
+                line(start.x, start.y, end.x, end.y) // Draw the line between the two points
+            })
+            gl.setLineDash([]); // Reset to solid line
+        }
     }
 
     // Rotate the model around the X-axis
@@ -287,7 +298,7 @@ const partial_inner_edges = [
 
 
 // Create the model using the points and edges defined above
-const mdl = new model("cube", points, edges)
+const mdl = new model("cube", points, edges, inner_edges)
 mdl.scale(1)  // Initial scaling of the model
 
 // Function to update the canvas, clear the screen, and draw the model
