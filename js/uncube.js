@@ -1,7 +1,3 @@
-// let x2D = (x / (z + D)) * f + width / 2
-// let y2D = -(y / (z + D)) * f + height / 2
-
-
 // Access the canvas element and its 2D rendering context
 const canvas = document.getElementById("canvas")
 const width = canvas.width // Canvas width
