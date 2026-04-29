@@ -10,7 +10,7 @@ const gl = canvas.getContext("2d") // 2D drawing context
 gl.strokeStyle = "#00ff10"  // Set the color for the line
 gl.lineWidth = 2  // Set the width of the line
 
-const timeout = 100 // Timeout for animation update
+const timeout = 60 // Timeout for animation update
 const f = 500  // Focal length for 3D projection (larger values make objects smaller)
 const D = 500  // Distance from the viewer (larger values make objects appear smaller)
 
@@ -93,8 +93,8 @@ class vector {
 
 
 function project3Dto2D(x, y, z) {
-    let x2D = (x / (z + D)) * f + width / 2
-    let y2D = -(y / (z + D)) * f + height / 2
+    const x2D = (x / (z + D)) * f + width / 2
+    const y2D = -(y / (z + D)) * f + height / 2
     return { x: x2D, y: y2D }  // Return the 2D coordinates
 }
 
@@ -111,19 +111,12 @@ class model {
     draw() {
 
         // First, draw the points (actually skip this)
-        if (true) {
-            for (let i = 0; i < this.points.length; i++) {
-            this.points[i].draw() // Draw each point using the draw method from the vector class
-            }
-        }
-
-        // THIS IS WHERE we will first draw the lines in FRONT of the face,
-        // then draw the FACE, then draw the lines in BACK of the face.
+        true && this.points.forEach(this_point => this_point.draw()) // Draw each point using the draw method from the vector class
 
         // Then, draw the edges connecting the points
         this.edges.forEach(this_edge => {
-            let start = this_edge[0].get_point2d() // Start point of the edge
-            let end = this_edge[1].get_point2d() // End point of the edge
+            const start = this_edge[0].get_point2d() // Start point of the edge
+            const end = this_edge[1].get_point2d() // End point of the edge
             line(start.x, start.y, end.x, end.y) // Draw the line between the two points
         })
     }
@@ -173,26 +166,32 @@ const points = [
     new vector(-100, 100, 0), // Top-left
 
     // square dissecting me
-    new vector(0, -100, -100), // Bottom-front
-    new vector(0, -100, 100), // Bottom-back
-    new vector(0, 100, 100), // Top-front
-    new vector(0, 100, -100), // Top-back
+    new vector(0, -105, -100), // Bottom-front
+    new vector(0, -95, 100), // Bottom-back
+    new vector(0, 95, 100), // Top-front
+    new vector(0, 105, -100), // Top-back
 
     // horizontal square
-    new vector(-100, 0, -100), // Left-front 8
-    new vector(100, 0, -100), // Right-front 9
-    new vector(-100, 0, 100), // Left-back 10
-    new vector(100, 0, 100) // Right-back 11
+    new vector(-100, -5, -100), // Left-front 8
+    new vector(100, -5, -100), // Right-front 9
+    new vector(-100, 5, 100), // Left-back 10
+    new vector(100, 5, 100), // Right-back 11
+
+    // single vertical line
+    new vector(0, -100, -0), // Bottom 12
+    new vector(0, 100, 0) // Top 13
 ]
 
 const edges = [
     [points[0], points[1]], [points[1], points[2]], [points[2], points[3]], [points[3], points[0]],  // Square facing me,
     [points[4], points[5]], [points[5], points[6]], [points[6], points[7]], [points[7], points[4]],  // Square dissecting me
-    [points[8], points[9]], [points[9], points[11]], [points[11], points[10]], [points[10], points[8]]  // Horizontal square
+    [points[8], points[9]], [points[9], points[11]], [points[11], points[10]], [points[10], points[8]],  // Horizontal square
+    [points[12], points[13]]   // Vertical line
 ]
 
+// ORIGINAL CUBE STUFF IS OBSOLETE
 // Define the points for the cube model (8 vertices of a cube in 3D space)
-const points_old = [
+const points_cube = [
     new vector(-100, -100, -100), // Bottom-left-front
     new vector(100, -100, -100), // Bottom-right-front
     new vector(100, 100, -100), // Top-right-front
@@ -205,14 +204,14 @@ const points_old = [
 ]
 
 // Define the edges connecting the points to form a cube (12 edges)
-const edges_old = [
+const edges_cube = [
     [points[0], points[1]], [points[1], points[2]], [points[2], points[3]], [points[3], points[0]],  // Bottom face
     [points[4], points[5]], [points[5], points[6]], [points[6], points[7]], [points[7], points[4]],  // Top face
     [points[0], points[4]], [points[1], points[5]], [points[2], points[6]], [points[3], points[7]]   // Sides
 ]
 
 // Create the model using the points and edges defined above
-mdl = new model("cube", points, edges)
+const mdl = new model("cube", points, edges)
 mdl.scale(1)  // Initial scaling of the model
 
 // Function to update the canvas, clear the screen, and draw the model
