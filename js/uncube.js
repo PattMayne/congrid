@@ -2,9 +2,9 @@
 const canvas = document.getElementById("canvas")
 const width = canvas.width // Canvas width
 const height = canvas.height // Canvas height
-const gl = canvas.getContext("2d") // 2D drawing context
-gl.strokeStyle = "#00ff10"  // Set the color for the line
-gl.lineWidth = 3  // Set the width of the line
+const ctx = canvas.getContext("2d") // 2D drawing context
+ctx.strokeStyle = "#00ff10"  // Set the color for the line
+ctx.lineWidth = 3  // Set the width of the line
 
 const img_draw_data = {
     x: canvas.width / 4,
@@ -28,22 +28,22 @@ const timeout = 60 // Timeout for animation update
 const f = 500  // Focal length for 3D projection (larger values make objects smaller)
 const D = 410  // Distance from the viewer (larger values make objects appear smaller)
 
-const clearScreen = () => gl.clearRect(0, 0, width, height) // Clear the canvas to prepare for the next frame
+const clearScreen = () => ctx.clearRect(0, 0, width, height) // Clear the canvas to prepare for the next frame
 
 function point(x, y, radius = 5, color = "white") {
-    gl.fillStyle = color  // Set the color for the point
-    gl.beginPath()  // Start a new drawing path
-    gl.arc(x, y, radius, 0, 2 * Math.PI, true)  // Draw a circle (point) at (x, y)
-    gl.fill()  // Fill the circle with the chosen color
-    gl.closePath()  // Close the drawing path
+    ctx.fillStyle = color  // Set the color for the point
+    ctx.beginPath()  // Start a new drawing path
+    ctx.arc(x, y, radius, 0, 2 * Math.PI, true)  // Draw a circle (point) at (x, y)
+    ctx.fill()  // Fill the circle with the chosen color
+    ctx.closePath()  // Close the drawing path
 }
 
 
 function line(x1, y1, x2, y2) {
-    gl.beginPath()  // Start a new drawing path
-    gl.moveTo(x1, y1)  // Move to the start point
-    gl.lineTo(x2, y2)  // Draw a line to the end point
-    gl.stroke()  // Apply the stroke to render the line
+    ctx.beginPath()  // Start a new drawing path
+    ctx.moveTo(x1, y1)  // Move to the start point
+    ctx.lineTo(x2, y2)  // Draw a line to the end point
+    ctx.stroke()  // Apply the stroke to render the line
 }
 
 
@@ -137,7 +137,7 @@ class model {
         })
 
         // draw face
-        gl.drawImage(
+        ctx.drawImage(
             conguy,
             img_draw_data.x,
             img_draw_data.y,
@@ -155,13 +155,13 @@ class model {
         })
 
         if (dotted_lines) {
-            gl.setLineDash([5, 15]); // 5px dash, 15px gap
+            ctx.setLineDash([5, 15]); // 5px dash, 15px gap
             this.dotted_edges.forEach(this_edge => {
                 const start = this_edge[0].get_point2d() // Start point of the edge
                 const end = this_edge[1].get_point2d() // End point of the edge
                 line(start.x, start.y, end.x, end.y) // Draw the line between the two points
             })
-            gl.setLineDash([]); // Reset to solid line
+            ctx.setLineDash([]); // Reset to solid line
         }
     }
 
